@@ -1,0 +1,217 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  touch-action: manipulation;
+}
+html, body {
+  width: 100%;
+  height: 100%;
+  background: #b8e0ff;
+  font-family: "Courier New", monospace;
+  user-select: none;
+  -webkit-user-select: none;
+  overflow: hidden;
+  position: fixed;
+  overscroll-behavior: none;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+}
+.wrap {
+  position: fixed;
+  inset: 0;
+  background: #b8e0ff;
+  overflow: hidden;
+}
+canvas {
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100% !important;
+  height: 100% !important;
+  background: #b8e0ff;
+  touch-action: manipulation;
+}
+/* На мобильных в портретной ориентации - предупреждение перевернуть */
+.rotate-msg {
+  position: fixed;
+  inset: 0;
+  background: #000;
+  color: #fff;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  font-family: "Courier New", monospace;
+  text-align: center;
+  padding: 20px;
+  font-size: 16px;
+}
+@media (orientation: portrait) and (pointer: coarse) {
+  .rotate-msg { display: flex; }
+  .wrap { display: none; }
+}
+
+/* === Логотип при запуске === */
+#tie-splash {
+  position: fixed;
+  inset: 0;
+  background: #ffffff;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  transition: opacity 0.6s ease-out;
+}
+#tie-splash img {
+  max-width: 60vh;
+  max-height: 70vh;
+  height: auto;
+}
+#tie-splash p {
+  margin-top: 3.5vh;
+  font-size: 4vh;
+  color: #666;
+  letter-spacing: 0.6vh;
+}
+
+/* === Кнопки и сообщения поверх игры. Показываются из js/ui и js/services === */
+#tie-corner-link {
+  display: none;
+  position: fixed;
+  bottom: 8px;
+  right: 8px;
+  z-index: 1500;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+}
+#tie-corner-link img {
+  max-width: 100%;
+  max-height: 100%;
+  display: block;
+}
+
+#remove-ads-btn {
+  background: #1060a0;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  font-family: sans-serif;
+  font-weight: bold;
+  cursor: pointer;
+  display: none;
+  position: fixed;
+  bottom: 8px;
+  left: 8px;
+  z-index: 1500;
+  padding: 8px 16px;
+  font-size: 13px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+}
+
+/* Над кнопкой покупки. Видна только там, где Google спрашивает согласие на рекламу */
+#ad-privacy-btn {
+  display: none;
+  position: fixed;
+  bottom: 48px;
+  left: 8px;
+  z-index: 1500;
+  padding: 6px 12px;
+  background: rgba(0,0,0,0.55);
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  font-family: sans-serif;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+/* Пока загружается окно согласия */
+#consent-loading {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 5000;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0,0,0,0.6);
+  color: #fff;
+  font-family: sans-serif;
+  font-size: 18px;
+}
+
+#sound-btn {
+  display: none;
+  position: fixed;
+  top: 8px;
+  right: 8px;
+  z-index: 9999;
+  width: 35px;
+  height: 35px;
+  padding: 0;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0,0,0,0.55);
+  color: #fff;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+  cursor: pointer;
+  outline: none;
+  transition: transform 0.1s ease, background 0.2s ease;
+}
+#sound-btn svg {
+  pointer-events: none;
+}
+#sound-icon-off {
+  display: none;
+}
+
+/* Рамка под баннером. Когда баннер загружен, он закрывает надпись "Ads" */
+#ad-banner-frame {
+  display: none;
+  position: fixed;
+  bottom: 5px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 999;
+  width: 322px;
+  height: 52px;
+  box-sizing: content-box;
+  align-items: center;
+  justify-content: center;
+  background: #000000;
+  border: 2px solid #1060a0;
+  border-radius: 3px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.5);
+  color: #1060a0;
+  font-family: sans-serif;
+  font-size: 20px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  pointer-events: none;
+}
+
+#purchase-thanks {
+  display: none;
+  position: fixed;
+  top: 50px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3000;
+  padding: 12px 24px;
+  background: #1060a0;
+  color: #fff;
+  border-radius: 4px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+  font-family: sans-serif;
+  font-size: 14px;
+}

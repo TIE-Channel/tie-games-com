@@ -1,0 +1,32 @@
+export const C = {
+  dino: '#5f9c3e',
+  dinoLight: '#82bc5e',
+  dinoDark: '#3e6b24',
+  white: '#ffffff',
+  black: '#000000',
+  cactusLight: '#4aa846',
+  cactusDark: '#2f6a2d',
+  bird: '#6b4e9c',
+  birdDark: '#4a3470',
+  birdWing: '#8a6ab8',
+  cloud: '#ffffff',
+  cloudShadow: '#c5d2e0',
+  unicornBody: '#ffffff',
+  unicornShadow: '#e8daf5',
+  mane1: '#ff5fa8',
+  mane2: '#c15fe8',
+  mane3: '#5fa8ff',
+  mane4: '#5fe8a8',
+  horn: '#ffd700',
+  hornShadow: '#d4a800',
+  poopLight: '#8a5a32',
+  poopDark: '#5c3a1e',
+  metalLight: '#aaaab2',
+  platformLight: '#c08854',
+  platform: '#a67240',
+  platformDark: '#6b4020',
+  star: '#fff9a8',
+  grass: '#5a9a3a'
+};
+
+export const RAINBOW = ['#ff3c3c', '#ff8f3c', '#ffd83c', '#3cff3c', '#3cc8ff', '#4444ff', '#a83cff'];

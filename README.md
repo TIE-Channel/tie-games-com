@@ -10,7 +10,7 @@ Create a new GitHub repo named `tie-games-com` (or similar) under the `tie-chann
 
 Drop all files from this folder into the repo root via GitHub web UI:
 - index.html (homepage)
-- evolrace.html (game)
+- evolrace/ (game), evolrace.html (sends visitors of the old address there)
 - privacy.html (privacy policy)
 - evolrace-icon.png (game icon)
 - og-image.png (Open Graph preview)
@@ -54,7 +54,8 @@ Done. Site available at https://tie-games.com
 ## Files description
 
 - `index.html` - Homepage with games list, about, contact
-- `evolrace.html` - Full Evolrace game (also playable directly)
+- `evolrace/` - Evolrace in the browser. `css`, `img`, `js` and `icon-192.png` are unchanged copies from TIE-Channel/evolrace, without `js/services` (the app's ads and purchase). `index.html` and `web.js` belong to this site. To update: copy those folders again
+- `evolrace.html` - The game's old address, sends visitors to `evolrace/`
 - `privacy.html` - Privacy policy required by Play Store
 - `CNAME` - Tells GitHub Pages to use tie-games.com domain
 - `og-image.png` - Image shown when sharing link on social media
